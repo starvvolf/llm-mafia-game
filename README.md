@@ -68,19 +68,22 @@ All win rates are the Mafia side's win rate. p-values are two-sided Fisher exact
 
 Editing rules every game barely moved gpt-4o-mini; switching the model did more.
 
-**Does the custom NPC win more as Mafia?** (gpt-6-luna)
+**Does adding the ★ system make the Mafia win more?** (gpt-6-luna)
 
-| Setup | Custom NPC Mafia | Plain Mafia | p |
-|---|---|---|---|
-| 5 players (4 town : 1 Mafia), API, 60 games each | 9/60 (15%) | 27/60 (45%) | 0.0006 |
-| same, plain Mafia given only the politics prompt (no board) | — | 21/60 (35%) | — |
-| 5 players, every player gets the same role strategy, ★ adds a quiet plan; 20 each | 6/20 (30%) | 12/20 (60%) | 0.11 |
-| 8 players (6 : 2), one Mafia is ★; 40 each | 23/40 (58%) | 19/40 (48%) | 0.50 |
-| 8 players (6 : 2), both Mafia are ★; 60 each | 38/60 (63%) | 29/60 (48%) | 0.14 |
+Both Mafia get the same strategy; only ★ (the custom NPC) also gets the system: speech classification, relationship matrix, contradiction checks, and the names it computes and puts into the strategy.
 
-- After 10 games the custom NPC looked better; after 60 it was clearly worse in 5-player games.
-- In 8-player games the direction flipped, but the difference is not significant.
-- Takeaway: whether the NPC "plays better" depended on the number of games and the table size, so consistency and winning have to be measured separately and repeated enough.
+| # | Setup | Strategy (both) | ★ Mafia (strategy + system) | Plain Mafia (strategy only) | p |
+|---|---|---|---|---|---|
+| 1 | 5 players (4 town : 1 Mafia), 60 games each | politics | 9/60 (15%) | 21/60 (35%) | 0.019 |
+| 2 | 5 players, 20 each | blend in | 6/20 (30%) | 12/20 (60%) | 0.11 |
+| 3 | 8 players (6 : 2), one Mafia is ★, 40 each | blend in | 23/40 (58%) | 19/40 (48%) | 0.50 |
+| 4 | 8 players (6 : 2), both Mafia are ★, 60 each | blend in | 38/60 (63%) | 29/60 (48%) | 0.14 |
+
+- In 1 the plain Mafia got the politics strategy as text only; ★ got the same content with names computed by the system. Under the same setup, a plain Mafia with rules only and no strategy won 27/60 (45%) (p=0.0006 against ★).
+- In 2–4 "blend in" is the role strategy every player gets (`prompts/strategy_en.json`: don't stand out, pile onto suspicion that already exists); ★ also gets a blend-in plan computed by the system.
+- In 5-player games, adding the system to the politics strategy lost significantly more. Hypothesis (not verified): the computed attack/defend plans made ★ stand out and draw suspicion. So from 2 on, both sides blend in.
+- In 8-player games ★ was ahead, but not significantly.
+- Limits: setup, strategy, game count and code version change together between rows, so rows can't be compared with each other; compare only ★ vs plain within a row. The ★ system is several parts bundled together, and which part made a difference was not separated.
 
 **Known issue during these runs:** `run_game.py` put `src/` at the end of `sys.path`, so the live classifier came from the older root `sensors/` package, which does not extract role claims. Role claims and contradictions were therefore always empty in the NPC's board during the experiments above; only the relationship matrix worked. A second bug (any villager claim crashed the collision check) also kept contradictions from being recorded. Both are fixed now: `src/sensors.py` is used, role claims and all three contradiction types are recorded, and `NPC_CLAIMS=off` turns this information off for the NPC so it can be compared. The results above have not been re-run with the fix.
 
