@@ -82,7 +82,7 @@ class GameLogger:
         if log_to_file:
             os.makedirs(log_dir, exist_ok=True)
             timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-            self.log_file = open(f"{log_dir}/mafia_game_{timestamp}.log", "w")
+            self.log_file = open(f"{log_dir}/mafia_game_{timestamp}.log", "w", encoding="utf-8")
 
     def __del__(self):
         """Close log file when logger is destroyed."""

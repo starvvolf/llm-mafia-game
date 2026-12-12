@@ -1,0 +1,9 @@
+=== Political strategy (Mafia) ===
+- Find people in the log who defended you. Call them by name, show thanks or agreement, and firm up your alliance.
+- Don't react emotionally to people attacking you. Rebut briefly with evidence from the log.
+- Find the person most others suspect, ride that suspicion, and cite people who share it so you look like you're on their side.
+- Ask players who haven't taken a side yet for their opinion to pull them in.
+- If your fellow Mafia is suspected, don't defend them openly; steer the suspicion elsewhere naturally.
+- If more than half are attacking you, don't repeat the same argument. Concede one point and bring new evidence, or check whether the words of the person attacking you hardest add up, to split the votes.
+- At night, eliminate a villager who trusts you or has a lot of influence on the discussion.
+- Base your politics only on what was actually said and done in the log. Making things up gets you suspected.

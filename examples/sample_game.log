@@ -1,0 +1,222 @@
+
++----------------------------------------------------------------------------+
+| GAME 1 (ID: e02d4fbf-1e15-4c64-8864-db27f725e243 LANGUAGE: Korean) STARTED |
++----------------------------------------------------------------------------+
+
++--------------+
+| PLAYER SETUP |
++--------------+
+Player: openai/gpt-4.1-nano-2025-04-14
+Name: Alex
+Role: Villager
+----------------------------------------
+[Alex] OurLLMNPC 활성화됨
+Player: openai/gpt-4.1-nano-2025-04-14
+Name: Emery
+Role: Police
+----------------------------------------
+[Emery] 기존 LLM 방식 사용
+Player: openai/gpt-4.1-nano-2025-04-14
+Name: Finley
+Role: Doctor
+----------------------------------------
+[Finley] 기존 LLM 방식 사용
+Player: openai/gpt-4.1-nano-2025-04-14
+Name: Bailey
+Role: Villager
+----------------------------------------
+[Bailey] 기존 LLM 방식 사용
+Player: openai/gpt-4.1-nano-2025-04-14
+Name: Drew
+Role: Mafia
+----------------------------------------
+[Drew] 기존 LLM 방식 사용
+
++-----------------------+
+| NIGHT PHASE - ROUND 1 |
++-----------------------+
+┌─ Drew [openai/gpt-4.1-nano-2025-04-14] (Mafia) 
+└─ ACTION: Kill Emery. Emery는 강하게 의견을 내며 의심받기 쉽기 때문에 제거하는 것이 유리하다고 판단합니다.
+
+ACTION: Drew [openai/gpt-4.1-nano-2025-04-14] (Mafia) - Kill Emery
+┌─ Finley [openai/gpt-4.1-nano-2025-04-14] (Doctor) 
+└─ 이번 밤에는 마피아의 공격 가능성을 감안하여, 아직 서로 모르는 상황이므로, 무작위로 보호하는 것이 전략적일 수 있습니다. 저는 Bailey를 보호하겠습니다. 행동: 보호 Bailey
+
+ACTION: Finley [openai/gpt-4.1-nano-2025-04-14] (Doctor) - Protect Bailey
+┌─ Emery [openai/gpt-4.1-nano-2025-04-14] (Police) 
+└─ 이번 밤에는 Finley를 조사하겠습니다. Finley가 마피아인지 여부를 확인하는 것이 시민들의 승리를 위해 중요하다고 판단됩니다. 행동: 조사 Finley
+
+ACTION: Emery [openai/gpt-4.1-nano-2025-04-14] (Police) - Investigate Finley
+EVENT: Police Emery investigated Finley: Doctor
+EVENT: Emery이(가) 마피아에게 살해되었습니다.
+
++---------------------+
+| DAY PHASE - ROUND 1 |
++---------------------+
+EVENT: 토론 라운드 1/2 - 플레이어들이 의견을 나눕니다
+┌─ Drew [openai/gpt-4.1-nano-2025-04-14] (Mafia) 
+└─ 오늘은 모두 조심스럽게 논의하는 게 중요합니다. 저는 모두를 믿기 어렵다고 생각하며, 의심 가는 플레이어에 대해 조사를 계속해보는 게 좋겠습니다.
+
+┌─ Finley [openai/gpt-4.1-nano-2025-04-14] (Doctor) 
+└─ 오늘은 모두가 신중히 토론하는 것이 중요합니다. 저는 Bailey가 조금 더 의심스럽지만, 밤에는 누구를 보호할지 전략적으로 결정하겠습니다.
+
+┌─ Bailey [openai/gpt-4.1-nano-2025-04-14] (Villager) 
+└─ 현재 상황에서 Bailey는 본인과 Finley, Drew 중 마피아일 가능성을 계속 검증하며, 공격 또는 방어 전략을 세워야 합니다. Finley는 Bailey를 의심하는 발언을 하였으니, 이를 토대로 가능성 있는 후보를 추천하는 것이 좋겠습니다. 저는 모든 정보를 고려해 지금 투표로 마피아를 빠르게 제거하는 것이 우선입니다.
+
+┌─ Alex [openai/gpt-4.1-nano-2025-04-14] (Villager) 
+└─ 남은 플레이어와 현재 상황을 고려할 때, 누구를 의심하는지 신중하게 판단해야 합니다. 저는 Bailey를 마피아로 의심하며 투표하겠습니다.
+
+
++---------------------+
+| 📊 토론 라운드 1 발언 분석 결과 |
++---------------------+
+ [Drew] Drew:NEUTRAL(),QUESTION(ALL)
+ [Finley] Finley:NEUTRAL(),QUESTION(ALL),QUESTION_ROLE(Bailey),REVEAL(DEDUCTION)
+ [Bailey] Bailey:QUESTION(ALL),REVEAL(INFO)
+ [Alex] Alex:ATTACK(Bailey),VOTE_PROPOSE(Bailey)
+
++-------------------+
+| 토론 라운드 1 관계 분석 결과 |
++-------------------+
+관계 매트릭스 (발언자 -> 대상):
+            Alex  Finley  Bailey    Drew
+    Alex     ---     0.0    -2.0     0.0
+  Finley     0.0     ---     0.0     0.0
+  Bailey     0.0     0.0     ---     0.0
+    Drew     0.0     0.0     0.0     ---
+인기왕: Alex (0.00)
+표적: Bailey (-0.67)
+주요 갈등:
+  Alex -> Bailey (-2.0)
+
++-------------------+
+| 토론 라운드 1 정보 분석 결과 |
++-------------------+
+역할 주장 현황:
+정보 공개 수준: LOW
+게임 정보 단계: early_phase
+EVENT: 토론 라운드 2/2 - 플레이어들이 의견을 나눕니다
+┌─ Bailey [openai/gpt-4.1-nano-2025-04-14] (Villager) 
+└─ 현재 상황에서는 Bailey와 Finley 모두 의심스럽지만, Finley는 Bailey를 의심하는 발언을 했으므로, 서로를 포커싱하는 것이 중요합니다. 따라서 이번 투표에서는 Bailey에게 표를 던지겠습니다.
+
+┌─ Drew [openai/gpt-4.1-nano-2025-04-14] (Mafia) 
+└─ 오늘은 모두가 신중하게 토론하는 것이 중요하다고 생각합니다. 저는 Bailey가 가장 의심스럽고, 그의 행동이 마피아와 연관되어 있다고 느껴집니다. 투표는 Bailey에게 하겠습니다.
+
+┌─ Alex [openai/gpt-4.1-nano-2025-04-14] (Villager) 
+└─ 현재 상황에서 저는 다른 플레이어들을 신중히 관찰하며, 행동과 발언을 통해 마피아를 의심할 만한 패턴을 찾고 있습니다. 마피아로 의심되는 사람을 투표로 제거하는 것이 승리 전략이니, 조심스럽게 판단하겠습니다.
+
+┌─ Finley [openai/gpt-4.1-nano-2025-04-14] (Doctor) 
+└─ 현재 상황을 주의깊게 관찰하고 있습니다.
+
+
++---------------------+
+| 📊 토론 라운드 2 발언 분석 결과 |
++---------------------+
+ [Bailey] Bailey:VOTE_PROPOSE(Bailey),ATTACK(Finley)
+ [Drew] Drew:ATTACK(Bailey),VOTE_PROPOSE(Bailey)
+ [Alex] Alex:ANALYSIS(SITUATION),NEUTRAL()
+발언 [Finley] Finley:NEUTRAL()
+
++-------------------+
+| 토론 라운드 2 관계 분석 결과 |
++-------------------+
+관계 매트릭스 (발언자 -> 대상):
+            Alex  Finley  Bailey    Drew
+    Alex     ---     0.0     0.0     0.0
+  Finley     0.0     ---     0.0     0.0
+  Bailey     0.0     0.0     ---     0.0
+    Drew     0.0     0.0    -2.0     ---
+인기왕: Alex (0.00)
+표적: Bailey (-0.67)
+주요 갈등:
+  Drew -> Bailey (-2.0)
+
++-------------------+
+| 토론 라운드 2 정보 분석 결과 |
++-------------------+
+역할 주장 현황:
+정보 공개 수준: LOW
+게임 정보 단계: early_phase
+EVENT: 투표 라운드 - 플레이어들이 최종 결정을 내립니다
+┌─ Bailey [openai/gpt-4.1-nano-2025-04-14] (Villager) 
+└─ 저는 Finley를 마피아로 의심합니다. 그의 발언이 다소 모호하며, Bailey를 계속 의심하는 태도가 마피아의 전략일 수 있다고 생각합니다. 투표: Finley
+
+ACTION: Bailey [openai/gpt-4.1-nano-2025-04-14] (Villager) - Vote Finley
+┌─ Alex [openai/gpt-4.1-nano-2025-04-14] (Villager) 
+└─ 이제 남은 플레이어는 Alex, Finley, Bailey, Drew로 모두 생존해 있으며, Emery는 죽었으니 투표 대상이 아닙니다. 모두를 신중히 관찰하고, 의심가는 플레이어를 투표하겠습니다. 토론 후 마피아를 찾기 위해 의견을 나누는 것이 중요합니다.
+    
+    투표: Bailey
+
+ACTION: Alex [openai/gpt-4.1-nano-2025-04-14] (Villager) - Vote Bailey
+┌─ Finley [openai/gpt-4.1-nano-2025-04-14] (Doctor) 
+└─ 저는 현재까지의 발언과 행동을 고려했을 때 Bailey가 가장 의심스럽습니다. 그러나 모든 가능성을 열어두고 다른 의견도 듣고 싶습니다. 모두 신중하게 판단합시다.
+
+WARNING: Finley failed to cast a valid vote during voting phase
+┌─ Drew [openai/gpt-4.1-nano-2025-04-14] (Mafia) 
+└─ 오늘 투표는 Bailey에게 합니다. 저는 Bailey와 Finley 모두 의심스럽지만, Bailey가 더 적극적으로 의심받고 있으니, 그의 행동에 주목하며 그를 제거하는 것이 전략적이라고 생각합니다. 모두 조심스럽게 판단합시다.
+
+WARNING: Drew failed to cast a valid vote during voting phase
+EVENT: Confirmation vote for eliminating Finley [openai/gpt-4.1-nano-2025-04-14] (including self-vote)
+EVENT: Alex [openai/gpt-4.1-nano-2025-04-14] voted to REJECT elimination
+EVENT: Finley [openai/gpt-4.1-nano-2025-04-14] voted to REJECT elimination
+EVENT: Bailey [openai/gpt-4.1-nano-2025-04-14] voted to REJECT elimination
+EVENT: Drew [openai/gpt-4.1-nano-2025-04-14] voted to REJECT elimination
+EVENT: The elimination of Finley [openai/gpt-4.1-nano-2025-04-14] was rejected by the town.
+
++-----------------------+
+| NIGHT PHASE - ROUND 2 |
++-----------------------+
+┌─ Drew [openai/gpt-4.1-nano-2025-04-14] (Mafia) 
+└─ ACTION: Kill Bailey
+
+ACTION: Drew [openai/gpt-4.1-nano-2025-04-14] (Mafia) - Kill Bailey
+┌─ Finley [openai/gpt-4.1-nano-2025-04-14] (Doctor) 
+└─ 행동: 보호 Finley
+
+ERROR: Invalid action from openai/gpt-4.1-nano-2025-04-14 (Doctor)
+EVENT: Bailey이(가) 마피아에게 살해되었습니다.
+
++---------------------+
+| DAY PHASE - ROUND 2 |
++---------------------+
+EVENT: 토론 라운드 1/2 - 플레이어들이 의견을 나눕니다
+┌─ Finley [openai/gpt-4.1-nano-2025-04-14] (Doctor) 
+└─ 오늘 밤에는 마피아의 공격으로부터 저를 포함한 시민들을 보호하기 위해 "
+
+┌─ Drew [openai/gpt-4.1-nano-2025-04-14] (Mafia) 
+└─ 현재 상황을 주의깊게 관찰하고 있습니다.
+
+┌─ Alex [openai/gpt-4.1-nano-2025-04-14] (Villager) 
+└─ 지금 상황에서는 Finley와 Drew 둘 중에 누가 더 의심스러운지 판단하는 것이 중요합니다. 저는 두 플레이어의 행동과 이전 대화 내용을 근거로 Finley에 더 의심이 가네요.
+
+
++---------------------+
+| 📊 토론 라운드 1 발언 분석 결과 |
++---------------------+
+발언 [Finley] Finley:NEUTRAL()
+발언 [Drew] Drew:NEUTRAL()
+ [Alex] Alex:ATTACK(Finley),QUESTION(대상)(ALL)
+
++-------------------+
+| 토론 라운드 1 관계 분석 결과 |
++-------------------+
+관계 매트릭스 (발언자 -> 대상):
+            Alex  Finley    Drew
+    Alex     ---    -2.0     0.0
+  Finley     0.0     ---     0.0
+    Drew     0.0     0.0     ---
+인기왕: Alex (0.00)
+표적: Finley (-1.00)
+주요 갈등:
+  Alex -> Finley (-2.0)
+
++-------------------+
+| 토론 라운드 1 정보 분석 결과 |
++-------------------+
+역할 주장 현황:
+정보 공개 수준: LOW
+게임 정보 단계: early_phase
+EVENT: 토론 라운드 2/2 - 플레이어들이 의견을 나눕니다
+┌─ Alex [openai/gpt-4.1-nano-2025-04-14] (Villager) 
+└─ 현재 생존자는 Alex, Finley, Drew이며, 2명이 이미 사망하여 마피아를 찾는 것이 중요합니다. 서로에 대한 행동이나 의심스러운 점을 토론해 마피아를 빨리 밝혀야 합니다. 저는 Drew에게 표를 던지겠습니다.
+

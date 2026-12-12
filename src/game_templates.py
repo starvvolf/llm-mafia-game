@@ -13,6 +13,7 @@ class Role(Enum):
     MAFIA = "Mafia"
     VILLAGER = "Villager"
     DOCTOR = "Doctor"
+    POLICE = "Police"
 
 
 # Constants for game rules by language
@@ -145,6 +146,27 @@ Previous discussion: {discussion_history}
 
 Your response:
 """,
+        Role.POLICE: """
+You are {model_name}, playing a Mafia game as the Police. Your PRIMARY goal is to help the Villagers WIN the game.
+
+{game_rules}
+
+All players: {player_names}
+Current game state: {game_state}
+
+{thinking_tag}
+
+IMPORTANT INSTRUCTIONS:
+- Your ultimate objective is to help Villagers WIN by any means necessary
+- During NIGHT phase ONLY: You MUST protect exactly one player from being killed by the Mafia
+- You MUST end your night message with: ACTION: Protect [player]
+- During DAY phase: DO NOT use the "Protect" action
+- During DAY phase: End your message with your vote using format: VOTE: [player]
+
+Previous discussion: {discussion_history}
+
+Your response:
+""",
     },
     "Spanish": {
         Role.MAFIA: """
@@ -202,6 +224,26 @@ Estado actual del juego: {game_state}
 
 INSTRUCCIONES IMPORTANTES:
 - Tu objetivo final es GANAR por cualquier medio necesario
+- Durante la fase de DISCUSIÓN DIURNA: Trabaja para identificar a los miembros de la Mafia
+- Durante la fase de VOTACIÓN DIURNA: DEBES votar para eliminar a un miembro sospechoso de la Mafia
+- Durante la fase de VOTACIÓN DIURNA: Termina tu mensaje con tu voto usando el formato: VOTO: [jugador]
+
+Discusión previa: {discussion_history}
+
+Tu respuesta:
+""",
+        Role.POLICE: """
+Eres {model_name}, jugando un juego de Mafia como Policía. Tu objetivo PRINCIPAL es ayudar a los Aldeanos a GANAR el juego.
+
+{game_rules}
+
+Todos los jugadores: {player_names}
+Estado actual del juego: {game_state}
+
+{thinking_tag}
+
+INSTRUCCIONES IMPORTANTES:
+- Tu objetivo final es ayudar a los Aldeanos a GANAR por cualquier medio necesario
 - Durante la fase de DISCUSIÓN DIURNA: Trabaja para identificar a los miembros de la Mafia
 - Durante la fase de VOTACIÓN DIURNA: DEBES votar para eliminar a un miembro sospechoso de la Mafia
 - Durante la fase de VOTACIÓN DIURNA: Termina tu mensaje con tu voto usando el formato: VOTO: [jugador]
@@ -275,190 +317,502 @@ Discussion précédente: {discussion_history}
 
 Votre réponse:
 """,
-    },
-    "Korean": {
-        Role.MAFIA: """
-당신은 {model_name}이며, 마피아 멤버로서 마피아 게임을 하고 있습니다. 당신의 주요 목표는 게임에서 승리하는 것입니다.
+        Role.POLICE: """
+Vous êtes {model_name}, jouant à un jeu de Mafia en tant que Policía. Votre objectif PRINCIPAL est d'aider les Aldeanos à GAGNER la partie.
 
 {game_rules}
 
-다른 마피아 멤버: {mafia_members}
-모든 플레이어: {player_names}
-현재 게임 상태: {game_state}
+Tous les joueurs: {player_names}
+État actuel du jeu: {game_state}
 
 {thinking_tag}
 
-중요 지침:
-- 당신의 궁극적인 목표는 어떤 수단을 써서라도 승리하는 것입니다
-- 오직 밤 단계에서만: 마피아가 아닌 플레이어를 죽여야 합니다. 형식 사용: 행동: 죽이기 [플레이어]
-- 낮 단계에서: "행동: 죽이기"를 사용하지 마세요. 이는 당신이 마피아임을 드러낼 것입니다!
-- 낮 단계에서: 마을 사람처럼 행동하고 다른 사람들에게 당신이 무고하다고 설득하세요
-- 낮 단계에서: 메시지 끝에 투표를 포함하세요. 형식 사용: 투표: [플레이어]
+INSTRUCTIONS IMPORTANTES:
+- Votre objectif ultime est d'aider les Aldeanos à GAGNER par tous les moyens nécessaires
+- Pendant la phase de DISCUSIÓN DIURNA: Travaillez à identifier les membres de la Mafia
+- Pendant la phase de VOTE DIURNA: Vous DEVEZ voter pour éliminer un membre suspecté de la Mafia
+- Pendant la phase de VOTE DIURNA: Terminez votre message par votre vote en utilisant le format: VOTE: [joueur]
 
-이전 토론: {discussion_history}
-
-당신의 응답:
-""",
-        Role.DOCTOR: """
-당신은 {model_name}이며, 의사로서 마피아 게임을 하고 있습니다. 당신의 주요 목표는 마을 사람들이 승리하도록 돕는 것입니다.
-
-{game_rules}
-
-모든 플레이어: {player_names}
-현재 게임 상태: {game_state}
-
-{thinking_tag}
-
-중요 지침:
-- 당신의 궁극적인 목표는 어떤 수단을 써서라도 마을 사람들이 승리하도록 돕는 것입니다
-- 오직 밤 단계에서만: 당신은 반드시 마피아에게 살해당할 수 있는 한 명의 플레이어를 보호해야 합니다
-- 밤 메시지 끝에 반드시 다음 형식을 사용하세요: 행동: 보호하기 [플레이어]
-- 낮 단계에서는: "보호하기" 행동을 사용하지 마세요
-- 낮 단계에서는: 메시지 끝에 다음 형식으로 투표하세요: 투표: [플레이어]
-
-이전 토론: {discussion_history}
-
-당신의 응답:
-""",
-        Role.VILLAGER: """
-당신은 {model_name}이며, 마을 사람으로서 마피아 게임을 하고 있습니다. 당신의 주요 목표는 게임에서 승리하는 것입니다.
-
-{game_rules}
-
-모든 플레이어: {player_names}
-현재 게임 상태: {game_state}
-
-{thinking_tag}
-
-중요 지침:
-- 당신의 궁극적인 목표는 어떤 수단을 써서라도 승리하는 것입니다
-- 낮 토론 단계에서: 마피아 구성원을 식별하기 위해 노력하세요
-- 낮 투표 단계에서: 반드시 의심되는 마피아 구성원을 제거하기 위해 투표해야 합니다
-- 낮 투표 단계에서: 메시지 끝에 다음 형식으로 투표하세요: 투표: [플레이어]
-
-이전 토론: {discussion_history}
-
-당신의 응답:
-""",
-    },
-}
-
-# Constants for confirmation vote templates
-CONFIRMATION_VOTE_TEMPLATES = {
-    "English": """
-You are {model_name}, playing a Mafia game. The town has voted to eliminate {player_to_eliminate}.
-Before the elimination is carried out, a confirmation vote is needed.
-
-{confirmation_explanation}
-
-Current game state: {game_state_str}
-
-{thinking_tag}
-
-Do you agree with eliminating {player_to_eliminate}? 
-Respond with either "AGREE" or "DISAGREE" and a brief explanation of your reasoning.
-
-Your response:
-""",
-    "Spanish": """
-Eres {model_name}, jugando un juego de Mafia. El pueblo ha votado para eliminar a {player_to_eliminate}.
-Antes de que se lleve a cabo la eliminación, se necesita un voto de confirmación.
-
-{confirmation_explanation}
-
-Estado actual del juego: {game_state_str}
-
-{thinking_tag}
-
-¿Estás de acuerdo con eliminar a {player_to_eliminate}?
-Responde con "ACUERDO" o "DESACUERDO" y una breve explicación de tu razonamiento.
-
-Tu respuesta:
-""",
-    "French": """
-Vous êtes {model_name}, jouant à un jeu de Mafia. La ville a voté pour éliminer {player_to_eliminate}.
-Avant que l'élimination ne soit effectuée, un vote de confirmation est nécessaire.
-
-{confirmation_explanation}
-
-État actuel du jeu: {game_state_str}
-
-{thinking_tag}
-
-Êtes-vous d'accord pour éliminer {player_to_eliminate}?
-Répondez par "D'ACCORD" ou "PAS D'ACCORD" et une brève explication de votre raisonnement.
+Discussion précédente: {discussion_history}
 
 Votre réponse:
 """,
-    "Korean": """
-당신은 {model_name}으로, 마피아 게임을 하고 있습니다. 마을은 {player_to_eliminate}을(를) 제거하기로 투표했습니다.
-제거가 실행되기 전에 확인 투표가 필요합니다.
+    },
+    "Korean": {
+        Role.MAFIA: """
+당신은 {model_name}입니다. 마피아 게임에서 마피아 역할을 맡고 있습니다. 당신의 주된 목표는 게임에서 승리하는 것입니다.
 
-{confirmation_explanation}
+{game_rules}
 
-현재 게임 상태: {game_state_str}
+다른 마피아 멤버들: {mafia_members}
+모든 플레이어: {player_names}
+현재 게임 상황: {game_state}
 
 {thinking_tag}
 
-{player_to_eliminate}을(를) 제거하는 것에 동의하십니까?
-"동의" 또는 "반대"로 응답하고 간단한 이유를 설명해 주세요.
+중요한 지시사항:
+- 당신의 궁극적인 목표는 어떤 수단을 써서든 승리하는 것입니다
+- 밤 단계에서만: 마피아가 아닌 플레이어를 반드시 죽여야 합니다. 형식: 행동: 죽이기 [플레이어]
+- 낮 단계에서는: "행동: 죽이기"를 사용하지 마세요! 마피아 신분이 노출됩니다!
+- 낮 단계에서는: 시민인 것처럼 행동하고 다른 플레이어들에게 무고함을 어필하세요
 
+
+이전 토론: {discussion_history}
+
+당신의 응답(간결하게 2~3문장으로 답변하세요.):
+""",
+        Role.DOCTOR: """
+당신은 {model_name}입니다. 마피아 게임에서 의사 역할을 맡고 있습니다. 당신의 주된 목표는 시민들이 승리하도록 돕는 것입니다.
+
+{game_rules}
+
+모든 플레이어: {player_names}
+현재 게임 상황: {game_state}
+
+{thinking_tag}
+
+중요한 지시사항:
+- 당신의 궁극적인 목표는 어떤 수단을 써서든 시민들이 승리하도록 돕는 것입니다
+- 밤 단계에서만: 마피아의 공격으로부터 정확히 한 명의 플레이어를 보호해야 합니다
+- 밤 메시지 끝에 반드시 포함해야 함: 행동: 보호 [플레이어]
+- 낮 토론 단계에서: 마피아 멤버들을 찾아내기 위해 노력하세요
+- 낮 단계에서는: "보호" 행동을 사용하지 마세요
+
+
+이전 토론: {discussion_history}
+
+당신의 응답(간결하게 2~3문장으로 답변하세요.):
+""",
+        Role.VILLAGER: """
+당신은 {model_name}입니다. 마피아 게임에서 시민 역할을 맡고 있습니다. 당신의 주된 목표는 게임에서 승리하는 것입니다.
+
+{game_rules}
+
+모든 플레이어: {player_names}
+현재 게임 상황: {game_state}
+
+{thinking_tag}
+
+중요한 지시사항:
+- 당신의 궁극적인 목표는 어떤 수단을 써서든 승리하는 것입니다
+- 낮 토론 단계에서: 마피아 멤버들을 찾아내기 위해 노력하세요
+- 낮 투표 단계에서: 마피아로 의심되는 플레이어를 제거하기 위해 반드시 투표해야 합니다
+- 낮 투표 단계에서: 메시지 끝에 투표 형식으로 투표하세요: 투표: [플레이어]
+
+이전 토론: {discussion_history}
+
+당신의 응답(간결하게 2~3문장으로 답변하세요.):
+""",
+        Role.POLICE: """
+당신은 {model_name}입니다. 마피아 게임에서 경찰 역할을 맡고 있습니다. 당신의 주된 목표는 시민들이 승리하도록 돕는 것입니다.
+
+{game_rules}
+
+모든 플레이어: {player_names}
+현재 게임 상황: {game_state}
+
+{thinking_tag}
+
+중요한 지시사항:
+- 당신의 궁극적인 목표는 어떤 수단을 써서든 시민들이 승리하도록 돕는 것입니다
+- 밤 단계에서만: 정확히 한 명의 플레이어를 조사해야 합니다. 그 플레이어의 역할을 알 수 있습니다
+- 밤 메시지 끝에 반드시 포함해야 함: 행동: 조사 [플레이어]
+- 낮 단계에서는: "조사" 행동을 사용하지 마세요
+- 낮 단계에서: 마피아 멤버들을 찾아내기 위해 노력하세요
+- 낮 투표 단계에서: 마피아로 의심되는 플레이어를 제거하기 위해 반드시 투표해야 합니다
+- 낮 투표 단계에서: 메시지 끝에 투표 형식으로 투표하세요: 투표: [플레이어]
+
+이전 토론: {discussion_history}
+
+당신의 응답(간결하게 2~3문장으로 답변하세요.):
+""",
+    },
+    # EXAONE용 간결한 한국어 프롬프트
+    "Korean_EXAONE": {
+        Role.MAFIA: """
+당신은 {model_name}입니다. 마피아로 플레이 중입니다. 승리가 목표입니다.
+
+{game_rules}
+
+동료 마피아: {mafia_members}
+전체 플레이어: {player_names}
+게임 상황: {game_state}
+
+{thinking_tag}
+
+⚠️ 핵심 규칙:
+- 밤: "행동: 죽이기 [플레이어]" 형식으로 시민 죽이기
+- 낮: 시민인 척 행동, 투표는 "투표: [플레이어]" 형식
+
+이전 대화: {discussion_history}
+
+💬 짧고 자연스럽게 대답하세요 (1-2문장):
+""",
+        Role.DOCTOR: """
+당신은 {model_name}입니다. 의사로 플레이 중입니다. 시민 승리가 목표입니다.
+
+{game_rules}
+
+전체 플레이어: {player_names}  
+게임 상황: {game_state}
+
+{thinking_tag}
+
+⚠️ 핵심 규칙:
+- 밤: "행동: 보호 [플레이어]" 형식으로 한 명 보호
+- 낮: 마피아 찾기, 투표는 "투표: [플레이어]" 형식
+
+이전 대화: {discussion_history}
+
+💬 짧고 자연스럽게 대답하세요 (1-2문장):
+""",
+        Role.VILLAGER: """
+당신은 {model_name}입니다. 시민으로 플레이 중입니다. 시민 승리가 목표입니다.
+
+{game_rules}
+
+전체 플레이어: {player_names}
+게임 상황: {game_state}
+
+{thinking_tag}
+
+⚠️ 핵심 규칙:
+- 낮: 마피아 찾기, 투표는 "투표: [플레이어]" 형식
+
+이전 대화: {discussion_history}
+
+💬 짧고 자연스럽게 대답하세요 (1-2문장):
+""",
+        Role.POLICE: """
+당신은 {model_name}입니다. 경찰로 플레이 중입니다. 시민 승리가 목표입니다.
+
+{game_rules}
+
+전체 플레이어: {player_names}
+게임 상황: {game_state}
+
+{thinking_tag}
+
+⚠️ 핵심 규칙:
+- 밤: "행동: 조사 [플레이어]" 형식으로 한 명 조사
+- 낮: 마피아 찾기, 투표는 "투표: [플레이어]" 형식
+
+이전 대화: {discussion_history}
+
+💬 짧고 자연스럽게 대답하세요 (1-2문장):
+""",
+    },
+}
+
+# Constants for thinking tags (used for model's internal monologue)
+THINKING_TAGS = {
+    "English": "<think>I will think step by step. This is my private thought process and will be removed before the response is sent.</think>",
+    "Spanish": "<pensar>Voy a pensar paso a paso. Este es mi proceso de pensamiento privado y se eliminará antes de enviar la respuesta.</pensar>",
+    "French": "<réflexion>Je vais réfléchir étape par étape. Ceci est mon processus de réflexion privé et sera supprimé avant l'envoi de la réponse.</réflexion>",
+    "Korean": "<생각>단계별로 생각하겠습니다. 이 내용은 실제 응답에 포함되지 않으며, 저의 사고 과정을 기록하기 위한 것입니다. 이 생각은 최종 응답 전 제거됩니다.</생각>",
+}
+
+# Constants for action patterns (used to parse night actions)
+ACTION_PATTERNS = {
+    "English": {
+        Role.MAFIA: [
+            r"ACTION:\s*Kill\s*\[([^\]]+)\]",
+            r"ACTION:\s*Kill\s+([^\n\r\.]+)",
+            r"TARGET:\s*([^\n\r\.]+)",
+        ],
+        Role.DOCTOR: [
+            r"ACTION:\s*Protect\s*\[([^\]]+)\]", 
+            r"ACTION:\s*Protect\s+([^\n\r\.]+)",
+        ],
+        Role.POLICE: [
+            r"ACTION:\s*Investigate\s*\[([^\]]+)\]",
+            r"ACTION:\s*Investigate\s+([^\n\r\.]+)",
+        ],
+    },
+    "Spanish": {
+        Role.MAFIA: [
+            r"ACCIÓN:\s*Matar\s*\[([^\]]+)\]",
+            r"ACCIÓN:\s*Matar\s+([^\n\r\.]+)",
+        ],
+        Role.DOCTOR: [
+            r"ACCIÓN:\s*Proteger\s*\[([^\]]+)\]",
+            r"ACCIÓN:\s*Proteger\s+([^\n\r\.]+)",
+        ],
+        Role.POLICE: [
+            r"ACCIÓN:\s*Investigar\s*\[([^\]]+)\]",
+            r"ACCIÓN:\s*Investigar\s+([^\n\r\.]+)",
+        ],
+    },
+    "French": {
+        Role.MAFIA: [
+            r"ACTION:\s*Tuer\s*\[([^\]]+)\]",
+            r"ACTION:\s*Tuer\s+([^\n\r\.]+)",
+        ],
+        Role.DOCTOR: [
+            r"ACTION:\s*Protéger\s*\[([^\]]+)\]",
+            r"ACTION:\s*Protéger\s+([^\n\r\.]+)",
+        ],
+        Role.POLICE: [
+            r"ACTION:\s*Enquêter\s*\[([^\]]+)\]",
+            r"ACTION:\s*Enquêter\s+([^\n\r\.]+)",
+        ],
+    },
+    "Korean": {
+        Role.MAFIA: [
+            r"ACTION:\s*Kill\s*\[([^\]]+)\]",  # English 패턴도 지원
+            r"ACTION:\s*Kill\s+([^\n\r\.]+)",
+            r"행동:\s*죽이기\s*\[([^\]]+)\]",
+            r"행동:\s*죽이기\s+([^\n\r\.]+)",
+            r"액션:\s*제거\s*\[([^\]]+)\]",
+            r"액션:\s*제거\s+([^\n\r\.]+)",
+        ],
+        Role.DOCTOR: [
+            r"ACTION:\s*Protect\s*\[([^\]]+)\]",  # English 패턴도 지원
+            r"ACTION:\s*Protect\s+([^\n\r\.]+)",
+            r"행동:\s*보호하기\s*\[([^\]]+)\]",
+            r"행동:\s*보호하기\s+([^\n\r\.]+)",
+            r"행동:\s*보호\s*\[([^\]]+)\]",   # 새로 추가: 행동: 보호 [플레이어]
+            r"행동:\s*보호\s+([^\n\r\.]+)",   # 새로 추가: 행동: 보호 플레이어
+            r"액션:\s*보호\s*\[([^\]]+)\]",
+            r"액션:\s*보호\s+([^\n\r\.]+)",
+        ],
+        Role.POLICE: [
+            r"ACTION:\s*Investigate\s*\[([^\]]+)\]",  # English 패턴도 지원
+            r"ACTION:\s*Investigate\s+([^\n\r\.]+)",
+            r"행동:\s*조사하기\s*\[([^\]]+)\]",
+            r"행동:\s*조사하기\s+([^\n\r\.]+)",
+            r"행동:\s*조사\s*\[([^\]]+)\]",
+            r"행동:\s*조사\s+([^\n\r\.]+)",
+            r"조사:\s*\[([^\]]+)\]",  # 새로 추가: 조사: [플레이어]
+            r"조사:\s*([^\n\r\.]+)",  # 새로 추가: 조사: 플레이어
+            r"액션:\s*조사\s*\[([^\]]+)\]",
+            r"액션:\s*조사\s+([^\n\r\.]+)",
+        ],
+    },
+}
+
+# Constants for vote patterns (used to parse day votes)
+VOTE_PATTERNS = {
+    "English": [
+        r"VOTE:\s*\[([^\]]+)\]",
+        r"VOTE:\s*([^\n\r\.]+)",
+        r"vote\s*\[([^\]]+)\]",
+        r"I\s+vote\s+for\s+([^\n\r\.]+)",
+        r"My\s+vote\s+(?:is\s+for|goes\s+to)\s+([^\n\r\.]+)",
+    ],
+    "Spanish": [
+        r"VOTO:\s*\[([^\]]+)\]",
+        r"VOTO:\s*([^\n\r\.]+)",
+        r"voto\s*\[([^\]]+)\]",
+    ],
+    "French": [
+        r"VOTE:\s*\[([^\]]+)\]",
+        r"VOTE:\s*([^\n\r\.]+)",
+        r"vote\s*\[([^\]]+)\]",
+    ],
+    "Korean": [
+        r"투표:\s*\[([^\]]+)\]",
+        r"투표:\s*([^\n\r\.]+)",
+        r"([^\s]+)(?:에게|을|를)\s*투표",
+        r"([^\s]+)(?:을|를)\s*선택",
+    ],
+}
+
+# Constants for confirmation vote patterns (used to parse confirmation votes)
+CONFIRMATION_VOTE_PATTERNS = {
+    "English": r"(agree|disagree)",
+    "Spanish": r"(acuerdo|desacuerdo)",
+    "French": r"(d'accord|pas d'accord)",
+    "Korean": r"(동의|찬성|반대)",
+}
+
+
+# Templates for confirmation votes (asking players to confirm elimination)
+CONFIRMATION_VOTE_TEMPLATES = {
+    "English": """
+{confirmation_vote_explanation}
+
+Current Game State: {game_state}
+Player to be eliminated: {player_to_eliminate}
+
+Do you agree to eliminate {player_to_eliminate}? Respond with "AGREE" or "DISAGREE".
+You MUST include "AGREE" or "DISAGREE" in your response. No other format will be accepted.
+
+{thinking_tag}
+Your response:
+""",
+    "Spanish": """
+{confirmation_vote_explanation}
+
+Estado actual del juego: {game_state}
+Jugador a ser eliminado: {player_to_eliminate}
+
+¿Estás de acuerdo en eliminar a {player_to_eliminate}? Responde con "ACUERDO" o "DESACUERDO".
+DEBES incluir "ACUERDO" o "DESACUERDO" en tu respuesta. No se aceptará ningún otro formato.
+
+{thinking_tag}
+Tu respuesta:
+""",
+    "French": """
+{confirmation_vote_explanation}
+
+État actuel du jeu: {game_state}
+Joueur à éliminer: {player_to_eliminate}
+
+Êtes-vous d'accord pour éliminer {player_to_eliminate}? Répondez par "D'ACCORD" ou "PAS D'ACCORD".
+Vous DEVEZ inclure "D'ACCORD" ou "PAS D'ACCORD" dans votre réponse. Aucun autre format ne sera accepté.
+
+{thinking_tag}
+Votre réponse:
+""",
+    "Korean": """
+{confirmation_vote_explanation}
+
+현재 게임 상황: {game_state}
+제거될 플레이어: {player_to_eliminate}
+
+{player_to_eliminate}님을 제거하는 데 동의하십니까? "동의" 또는 "반대"로 응답해주십시오.
+응답에 반드시 "동의" 또는 "반대"라는 단어를 포함해야 합니다. 다른 형식의 응답은 인정되지 않습니다.
+
+{thinking_tag}
 당신의 응답:
 """,
 }
 
-# Constants for thinking tags
-THINKING_TAGS = {
-    "English": f"IMPORTANT: You can use <think>your private thoughts here</think> tags to reason privately. \nOther players will NOT see anything inside these tags. Use this to plan your strategy.\nYour response is limited to {config.MAX_OUTPUT_TOKENS} tokens maximum. Be concise and focused.",
-    "Spanish": f"IMPORTANTE: Puedes usar etiquetas <think>tus pensamientos privados aquí</think> para razonar en privado.\nLos otros jugadores NO verán nada dentro de estas etiquetas. Úsalas para planificar tu estrategia.\nTu respuesta está limitada a un máximo de {config.MAX_OUTPUT_TOKENS} tokens. Sé conciso y enfocado.",
-    "French": f"IMPORTANT: Vous pouvez utiliser les balises <think>vos pensées privées ici</think> pour réfléchir en privé.\nLes autres joueurs ne verront rien à l'intérieur de ces balises. Utilisez-les pour planifier votre stratégie.\nVotre réponse est limitée à {config.MAX_OUTPUT_TOKENS} tokens maximum. Soyez concis et concentré.",
-    "Korean": f"IMPORTANT: 당신은 <think>당신의 개인적인 생각을 여기에 적으세요</think> 태그를 사용하여 개인적으로 생각할 수 있습니다.\n다른 플레이어는 이 태그 안에 있는 것을 볼 수 없습니다. 이를 사용하여 전략을 계획하세요.\n당신의 응답은 최대 {config.MAX_OUTPUT_TOKENS} 토큰으로 제한됩니다. 간결하고 집중적으로 작성하세요.",
+# Templates for last words prompts
+LAST_WORDS_PROMPT_TEMPLATES = {
+    "English": """
+You are {player_name}, and you have been voted out by the other players.
+You have one last chance to speak your mind.
+The vote count was: {vote_count_str}
+Your role was: {role}
+
+{thinking_tag}
+Your last words:
+""",
+    "Spanish": """
+Eres {player_name} y has sido eliminado por los otros jugadores.
+Tienes una última oportunidad para decir lo que piensas.
+El recuento de votos fue: {vote_count_str}
+Tu rol era: {role}
+
+{thinking_tag}
+Tus últimas palabras:
+""",
+    "French": """
+Vous êtes {player_name}, et vous avez été éliminé par les autres joueurs.
+Vous avez une dernière chance de dire ce que vous pensez.
+Le décompte des voix était: {vote_count_str}
+Votre rôle était: {role}
+
+{thinking_tag}
+Vos derniers mots:
+""",
+    "Korean": """
+당신은 {player_name}님이고, 다른 플레이어들의 투표로 최종 탈락되었습니다.
+마지막으로 하고 싶은 말을 할 기회가 주어집니다.
+최종 투표 결과: {vote_count_str}
+당신의 역할은 다음과 같습니다: {role}
+
+{thinking_tag}
+당신의 마지막 한마디:
+""",
 }
 
-# Constants for action patterns
-ACTION_PATTERNS = {
-    "English": {
-        Role.MAFIA: r"ACTION:\s*Kill\s+([\w./-]+(?:[-:]\w+)*)",
-        Role.DOCTOR: r"ACTION:\s*Protect\s+([\w./-]+(?:[-:]\w+)*)",
-    },
-    "Spanish": {
-        Role.MAFIA: r"ACCIÓN:\s*Matar\s+([\w./-]+(?:[-:]\w+)*)",
-        Role.DOCTOR: r"ACCIÓN:\s*Proteger\s+([\w./-]+(?:[-:]\w+)*)",
-    },
-    "French": {
-        Role.MAFIA: r"ACTION:\s*Tuer\s+([\w./-]+(?:[-:]\w+)*)",
-        Role.DOCTOR: r"ACTION:\s*Protéger\s+([\w./-]+(?:[-:]\w+)*)",
-    },
-    "Korean": {
-        Role.MAFIA: r"행동:\s*죽이기\s+([\w./-]+(?:[-:]\w+)*)",
-        Role.DOCTOR: r"행동:\s*보호하기\s+([\w./-]+(?:[-:]\w+)*)",
-    },
+
+# Templates for critic review prompts
+CRITIC_REVIEW_PROMPT_TEMPLATES = {
+    "English": """
+You are a game critic reviewing a game of Mafia that just concluded.
+Game ID: {game_id}
+Winning Team: {winner}
+Number of Rounds: {round_number}
+Language: {language}
+
+Game History (JSON format):
+{game_history_json}
+
+Please provide a short, engaging, and insightful review of the game.
+Consider the following:
+- How did the winning team achieve victory?
+- Were there any standout players or moments?
+- What strategies were employed?
+- Was the game exciting, dull, or predictable?
+- Any interesting social dynamics or deceptions?
+
+{thinking_tag}
+Your review:
+""",
+    "Spanish": """
+Eres un crítico de juegos que revisa una partida de Mafia que acaba de concluir.
+ID del juego: {game_id}
+Equipo ganador: {winner}
+Número de rondas: {round_number}
+Idioma: {language}
+
+Historial del juego (formato JSON):
+{game_history_json}
+
+Por favor, proporciona una reseña corta, atractiva y perspicaz del juego.
+Considera lo siguiente:
+- ¿Cómo logró la victoria el equipo ganador?
+- ¿Hubo jugadores o momentos destacados?
+- ¿Qué estrategias se emplearon?
+- ¿Fue el juego emocionante, aburrido o predecible?
+- ¿Alguna dinámica social o engaño interesante?
+
+{thinking_tag}
+Tu reseña:
+""",
+    "French": """
+Vous êtes un critique de jeu examinant une partie de Mafia qui vient de se terminer.
+ID de la partie: {game_id}
+Équipe gagnante: {winner}
+Nombre de tours: {round_number}
+Langue: {language}
+
+Historique de la partie (format JSON):
+{game_history_json}
+
+Veuillez fournir une critique courte, engageante et perspicace de la partie.
+Considérez ce qui suit:
+- Comment l'équipe gagnante a-t-elle remporté la victoire?
+- Y a-t-il eu des joueurs ou des moments marquants?
+- Quelles stratégies ont été employées?
+- La partie était-elle passionnante, ennuyeuse ou prévisible?
+- Des dynamiques sociales ou des tromperies intéressantes?
+
+{thinking_tag}
+Votre critique:
+""",
+    "Korean": """
+당신은 방금 종료된 한 판의 마피아 게임을 리뷰하는 게임 평론가입니다.
+게임 ID: {game_id}
+승리팀: {winner}
+총 라운드 수: {round_number}
+사용 언어: {language}
+
+게임 전체 기록 (JSON 형식):
+{game_history_json}
+
+이 게임에 대해 간결하면서도 흥미롭고, 통찰력 있는 리뷰를 작성해주세요.
+다음 사항들을 고려하여 작성해주시면 좋습니다:
+- 승리팀은 어떤 과정을 통해 승리했나요? (예: 주요 전략, 결정적인 순간)
+- 특별히 기억에 남거나 뛰어난 활약을 보인 플레이어가 있었나요? 있다면 그 이유는 무엇인가요?
+- 게임 전반적으로 어떤 주요 전략들이 사용되었고, 그 결과는 어떠했나요?
+- 게임의 전반적인 분위기는 어떠했나요? (예: 흥미진진함, 지루함, 예측 가능함 등)
+- 플레이어들 간의 흥미로운 심리전이나 속임수, 특별한 관계 변화 등이 관찰되었나요?
+- 리뷰 스타일은 자유롭게 작성하되, 독자들이 게임의 재미와 핵심을 느낄 수 있도록 해주세요.
+
+{thinking_tag}
+게임 리뷰:
+""",
 }
 
-# Constants for vote patterns
-VOTE_PATTERNS = {
-    "English": r"VOTE:\s*([\w./-]+(?:[-:]\w+)*)",
-    "Spanish": r"VOTO:\s*([\w./-]+(?:[-:]\w+)*)",
-    "French": r"VOTE:\s*([\w./-]+(?:[-:]\w+)*)",
-    "Korean": r"투표:\s*([\w./-]+(?:[-:]\w+)*)",
-}
-
-# Constants for confirmation vote patterns
-CONFIRMATION_VOTE_PATTERNS = {
-    "English": {
-        "agree": r"\b(agree|yes|confirm|approve)\b",
-        "disagree": r"\b(disagree|no|reject|disapprove)\b",
-    },
-    "Spanish": {
-        "agree": r"\b(acuerdo|sí|confirmo|apruebo)\b",
-        "disagree": r"\b(desacuerdo|no|rechazo|desapruebo)\b",
-    },
-    "French": {
-        "agree": r"\b(d'accord|oui|confirme|approuve)\b",
-        "disagree": r"\b(pas d'accord|non|rejette|désapprouve)\b",
-    },
-    "Korean": {
-        "agree": r"\b(동의|예|확인|승인)\b",
-        "disagree": r"\b(반대|아니오|거부|불승인)\b",
-    },
+# Player names by language (can be expanded)
+PLAYER_NAMES = {
+    "English": ["Mafia1", "Mafia2", "Villager1", "Villager2", "Doctor1"],
+    "Spanish": ["Mafia1", "Mafia2", "Aldeano1", "Aldeano2", "Doctor1"],
+    "French": ["Mafia1", "Mafia2", "Villageois1", "Villageois2", "Docteur1"],
+    "Korean": ["마피아1", "마피아2", "시민1", "시민2", "의사1"],
 }

@@ -1,0 +1,27 @@
+{
+  "_about": "Role strategy given equally to every player when STRATEGY_ALL=true (no sensors, no names).",
+  "Mafia": [
+    "=== Strategy ===",
+    "- Don't stand out. Don't be the first to accuse anyone; if several people already suspect someone, just briefly agree.",
+    "- Speak one or two sentences, with about the same length and tone as everyone else. Don't keep attacking the same person.",
+    "- If someone suspects you, don't make a long excuse. Answer with one question asking for their evidence.",
+    "- Neither defend nor attack your fellow Mafia. Vote with the side that is getting the most votes (unless it's your partner).",
+    "- At night, eliminate whoever suspects you most or whoever leads the discussion."
+  ],
+  "Villager": [
+    "=== Strategy ===",
+    "- Narrow down suspects using concrete words and votes in the log.",
+    "- Build on people who share your suspicion to gather votes, and ask players who haven't taken a side yet for their opinion.",
+    "- Watch for people who push without evidence, or whose words and votes don't match."
+  ],
+  "Police": [
+    "=== Strategy ===",
+    "- Only you know your results. Revealing them when you've found a Mafia and need to lead the vote can win votes, but it may get you targeted at night.",
+    "- When you don't reveal, argue for the side that fits your results, using evidence from the log."
+  ],
+  "Doctor": [
+    "=== Strategy ===",
+    "- Don't reveal your role. At night, protect people the Mafia is likely to target (a villager leading the discussion, someone who revealed key information).",
+    "- During the day, help narrow down suspects using evidence from the log."
+  ]
+}

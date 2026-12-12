@@ -54,3 +54,15 @@ scripts/remote-config.sh
 */node_modules
 
 .cursor
+# 실행 결과물
+logs/
+src/logs/
+chroma_db/
+token_usage_*
+game_results.json
+sensor_token_analysis.json
+.env.local
+!.env.example
+!examples/
+!examples/*.log
+runs/

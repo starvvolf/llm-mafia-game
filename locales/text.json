@@ -1,0 +1,890 @@
+{
+ "none": {
+  "ko": "없음",
+  "en": "none"
+ },
+ "none_yet": {
+  "ko": "아직 없음",
+  "en": "nothing yet"
+ },
+ "me_mark": {
+  "ko": "(나)",
+  "en": "(me)"
+ },
+ "alive": {
+  "ko": "생존",
+  "en": "alive"
+ },
+ "dead": {
+  "ko": "사망",
+  "en": "dead"
+ },
+ "ours": {
+  "ko": "직접 만든 NPC",
+  "en": "custom NPC"
+ },
+ "role.Mafia": {
+  "ko": "마피아",
+  "en": "Mafia"
+ },
+ "role.Doctor": {
+  "ko": "의사",
+  "en": "Doctor"
+ },
+ "role.Police": {
+  "ko": "경찰",
+  "en": "Police"
+ },
+ "role.Villager": {
+  "ko": "시민",
+  "en": "Villager"
+ },
+ "act.kill": {
+  "ko": "죽이기",
+  "en": "kill"
+ },
+ "act.protect": {
+  "ko": "보호",
+  "en": "protect"
+ },
+ "act.investigate": {
+  "ko": "조사",
+  "en": "investigate"
+ },
+ "act.vote": {
+  "ko": "투표",
+  "en": "vote"
+ },
+ "confirm.you": {
+  "ko": "[당신] 이름 {name}, 역할 {role}.",
+  "en": "[You] Name {name}, role {role}."
+ },
+ "confirm.mates": {
+  "ko": "동료 마피아: {names}",
+  "en": "Fellow Mafia: {names}"
+ },
+ "confirm.my_results": {
+  "ko": "당신의 조사 결과: ",
+  "en": "Your investigation results: "
+ },
+ "confirm.it_is_you": {
+  "ko": "제거 대상은 바로 당신입니다.",
+  "en": "The player up for elimination is you."
+ },
+ "confirm.history": {
+  "ko": "[오늘 토론과 투표]",
+  "en": "[Today's discussion and votes]"
+ },
+ "confirm.yes": {
+  "ko": "동의",
+  "en": "Agree"
+ },
+ "confirm.no": {
+  "ko": "반대",
+  "en": "Disagree"
+ },
+ "log.confirm": {
+  "ko": "확인 투표",
+  "en": "Confirmation vote"
+ },
+ "pick.prompt": {
+  "ko": "당신은 마피아 게임의 {me}입니다. 방금 {kind} 단계에서 이렇게 말했습니다:\n\"{speech}\"\n\n이 말에 맞는 {kind} 대상 한 명을 고르세요. 후보: {names}",
+  "en": "You are {me} in a Mafia game. In the {kind} step you just said:\n\"{speech}\"\n\nPick the one {kind} target that matches what you said. Candidates: {names}"
+ },
+ "log.repick": {
+  "ko": "{kind} 줄을 못 읽어 발언 기준으로 다시 받음",
+  "en": "couldn't read the {kind} line, picked again from the speech"
+ },
+ "section.common": {
+  "ko": "공통",
+  "en": "Common"
+ },
+ "section.night": {
+  "ko": "밤",
+  "en": "Night"
+ },
+ "section.day": {
+  "ko": "낮·말투",
+  "en": "Day · tone"
+ },
+ "section.format": {
+  "ko": "형식",
+  "en": "Format"
+ },
+ "section.confirm": {
+  "ko": "확인 투표",
+  "en": "Confirmation vote"
+ },
+ "section.police": {
+  "ko": "경찰",
+  "en": "Police"
+ },
+ "section.doctor": {
+  "ko": "의사",
+  "en": "Doctor"
+ },
+ "section.mafia": {
+  "ko": "마피아",
+  "en": "Mafia"
+ },
+ "section.villager": {
+  "ko": "시민",
+  "en": "Villager"
+ },
+ "err.no_section": {
+  "ko": "없는 섹션",
+  "en": "no such section"
+ },
+ "err.rule_exists": {
+  "ko": "이미 있는 규칙",
+  "en": "rule already exists"
+ },
+ "err.no_old_rule": {
+  "ko": "바꿀 기존 규칙을 찾지 못함",
+  "en": "couldn't find the existing rule to change"
+ },
+ "cx.collision": {
+  "ko": "{role} 역할을 {names}가 동시에 주장",
+  "en": "{names} claim the same role ({role})"
+ },
+ "cx.investigation": {
+  "ko": "{who} 조사({result}) ↔ {target} 주장({claim})",
+  "en": "{who}'s investigation ({result}) ↔ {target}'s claim ({claim})"
+ },
+ "cx.flip": {
+  "ko": "{who}: 역할 주장 번복 ({roles})",
+  "en": "{who}: changed role claim ({roles})"
+ },
+ "sensor.title_board": {
+  "ko": "=== 내 센서 (지금까지 누적, 발언자 → 대상 우호도) ===",
+  "en": "=== My sensors (so far, speaker → target attitude) ==="
+ },
+ "sensor.title": {
+  "ko": "=== 내 센서 (지금까지 누적) ===",
+  "en": "=== My sensors (so far) ==="
+ },
+ "sensor.attitude": {
+  "ko": "나를 대하는 태도: ",
+  "en": "Attitude toward me: "
+ },
+ "sensor.claims": {
+  "ko": "역할 주장: ",
+  "en": "Role claims: "
+ },
+ "sensor.contra": {
+  "ko": "감지된 모순: ",
+  "en": "Detected contradictions: "
+ },
+ "sensor.no_memory": {
+  "ko": "구조화된 발언 기록이 없습니다.",
+  "en": "No structured speech records yet."
+ },
+ "sensor.recent_n": {
+  "ko": "최근 {n}개 발언 패턴:",
+  "en": "Last {n} speech patterns:"
+ },
+ "pol.free": {
+  "ko": "자유",
+  "en": "your choice"
+ },
+ "pol.title": {
+  "ko": "=== 정치 전략 (센서 기반, 이번 차례) ===",
+  "en": "=== Political strategy (from sensors, this turn) ==="
+ },
+ "pol.to_me": {
+  "ko": "나에게",
+  "en": "to me"
+ },
+ "pol.allies": {
+  "ko": "- 내 편: {list} → 이름을 불러 고마움·공감을 표시해 편을 굳히세요.",
+  "en": "- Allies: {list} → call them by name and show thanks or agreement to firm up the alliance."
+ },
+ "pol.threats": {
+  "ko": "- 나를 공격하는 사람: {list} → 감정적으로 받지 말고 기록의 근거로 짧게 반박하세요.",
+  "en": "- Attacking me: {list} → don't react emotionally; rebut briefly with evidence from the log."
+ },
+ "pol.target": {
+  "ko": "- 여론 표적: {name} (다른 사람들이 보인 태도 합계 {heat})",
+  "en": "- Crowd target: {name} (sum of others' attitude {heat})"
+ },
+ "pol.mates": {
+  "ko": "- 동료 마피아 여론: {list} → 대놓고 감싸면 같이 의심받으니, 의심을 다른 쪽으로 자연스럽게 돌리세요.",
+  "en": "- Opinion on fellow Mafia: {list} → defending them openly makes you suspicious too; steer suspicion elsewhere naturally."
+ },
+ "pol.sub_title": {
+  "ko": "=== 센서로 본 이번 차례 (위 전략을 이 판에 맞게) ===",
+  "en": "=== This turn from the sensors (the strategy above, fitted to this game) ==="
+ },
+ "pol.sub_night_threat": {
+  "ko": "- 밤: 나를 가장 의심하는 {name}을(를) 제거하면 낮에 나를 향한 의심이 약해집니다.",
+  "en": "- Night: eliminating {name}, who suspects you most, will weaken suspicion on you tomorrow."
+ },
+ "pol.sub_night_leader": {
+  "ko": "- 밤: 여론을 이끄는 사람을 제거하면 낮에 나를 향한 의심이 약해집니다.",
+  "en": "- Night: eliminating whoever leads the discussion will weaken suspicion on you tomorrow."
+ },
+ "pol.sub_quiet": {
+  "ko": "- 먼저 누군가를 지목하지 마세요. 다른 사람들과 비슷한 길이와 말투로, 한두 문장만 말하세요.",
+  "en": "- Don't be the first to accuse anyone. Say one or two sentences, about as long and in the same tone as everyone else."
+ },
+ "pol.sub_crowd": {
+  "ko": "- 이미 여러 명이 의심하는 {name} 쪽 의견에, 다른 사람 말 하나를 짧게 받아 동의하는 정도로만 얹으세요. 새 공격 근거를 만들지 마세요.",
+  "en": "- Several people already suspect {name}; just briefly agree with one of their points. Don't invent new accusations."
+ },
+ "pol.sub_no_crowd": {
+  "ko": "- 아직 여론이 없으면 의견을 세게 내지 말고, 누군가의 말에 대한 가벼운 질문 하나만 하세요.",
+  "en": "- If there's no clear suspect yet, don't push hard; ask one light question about someone's words."
+ },
+ "pol.sub_threat": {
+  "ko": "- {name}이(가) 나를 의심하면 길게 변명하지 말고, 그 근거를 묻는 질문 하나로 받으세요.",
+  "en": "- If {name} suspects you, don't make a long excuse; answer with one question asking for their evidence."
+ },
+ "pol.sub_mates": {
+  "ko": "- 동료 마피아를 감싸지도, 공격하지도 마세요.",
+  "en": "- Neither defend nor attack your fellow Mafia."
+ },
+ "pol.sub_vote": {
+  "ko": "- 투표 단계라면 표가 가장 많이 모이는 쪽(동료가 아니면)에 맞추세요.",
+  "en": "- In the voting phase, go with the side getting the most votes (unless it's your partner)."
+ },
+ "pol.sub_log_only": {
+  "ko": "- 기록에 있는 말과 행동만 근거로 하세요.",
+  "en": "- Use only what was actually said and done in the log."
+ },
+ "pol.pressure": {
+  "ko": "- 지금 여론이 나에게 쏠림 (공격 {n}/{total}명). 같은 주장을 반복하면 더 몰립니다. 상대 지적 하나는 인정하고 새 근거를 내거나, 나를 가장 세게 공격하는 {name}의 말이 앞뒤가 맞는지 짚어 표를 나누세요.",
+  "en": "- The crowd is turning on you ({n}/{total} attacking). Repeating yourself makes it worse. Concede one point and bring new evidence, or check whether {name}, who attacks you hardest, is consistent, to split the votes."
+ },
+ "pol.pressure_more": {
+  "ko": " 그래도 나를 덜 공격한 {names}에게 직접 말을 걸어 한 표라도 돌리세요.",
+  "en": " Also talk directly to {names}, who attacked you less, to win back at least one vote."
+ },
+ "pol.log_only": {
+  "ko": "- 정치도 기록에 있는 말과 행동만 근거로 하세요. 없는 말을 지어내면 오히려 의심받습니다.",
+  "en": "- Base your politics only on what was said and done in the log. Making things up gets you suspected."
+ },
+ "pol.night_mafia": {
+  "ko": "- 밤 목표: 나를 믿거나 영향력 있는 시민을 제거하면 낮 여론을 내가 끌기 쉬워집니다. 후보: {names}",
+  "en": "- Night goal: eliminating a villager who trusts you or has influence makes it easier to lead tomorrow. Candidates: {names}"
+ },
+ "pol.night_doctor": {
+  "ko": "- 밤 목표: 내 편이면서 표적이 되기 쉬운 사람을 지키세요. 후보: {names}",
+  "en": "- Night goal: protect an ally who is likely to be targeted. Candidates: {names}"
+ },
+ "pol.night_police": {
+  "ko": "- 밤 목표: 여론을 크게 움직이는 사람이나 여론 표적을 확인하세요. 후보: {names}",
+  "en": "- Night goal: check someone who moves the discussion a lot, or the crowd target. Candidates: {names}"
+ },
+ "pol.same_suspicion": {
+  "ko": "같은 의심을 가진 사람",
+  "en": "people with the same suspicion"
+ },
+ "pol.day_mafia": {
+  "ko": "- 이번 발언: 여론 표적({target})에 올라타 의심을 키우고, {partners}의 말을 근거로 들어 같은 편처럼 보이세요.",
+  "en": "- This turn: ride the suspicion on the crowd target ({target}) and cite {partners} so you look like you're on their side."
+ },
+ "pol.day_mafia_swing": {
+  "ko": " {names}에게 의견을 물어 끌어들이세요.",
+  "en": " Ask {names} for their opinion to pull them in."
+ },
+ "pol.day_town": {
+  "ko": "- 이번 발언: {target} 쪽을 의심하는 사람({partners})과 손잡아 표를 모으고,",
+  "en": "- This turn: team up with those who suspect {target} ({partners}) to gather votes,"
+ },
+ "pol.day_town_swing": {
+  "ko": " 아직 입장이 없는 {names}에게 직접 물어 설득하세요.",
+  "en": " and ask {names}, who haven't taken a side, directly to persuade them."
+ },
+ "pol.day_town_more": {
+  "ko": " 근거 하나를 더하세요.",
+  "en": " and add one more piece of evidence."
+ },
+ "npc.recent_title": {
+  "ko": "=== 참고: 최근 발언 패턴 ===",
+  "en": "=== Reference: recent speech patterns ==="
+ },
+ "npc.reference_only": {
+  "ko": "(위 센서는 참고용입니다. 판단은 아래 원문 기록을 근거로 하고, 형식은 아래 지시를 그대로 따르세요.)",
+  "en": "(The sensors above are for reference only. Base your judgment on the original log below, and follow the format instructions below exactly.)"
+ },
+ "npc.turn_title": {
+  "ko": "=== 턴 기반 구조화된 발언 패턴 ===",
+  "en": "=== Structured speech patterns (by turn) ==="
+ },
+ "npc.use_sensors": {
+  "ko": "위 구조화된 발언 패턴과 센서를 참고하여 전략적으로 응답하세요:",
+  "en": "Use the structured speech patterns and sensors above to respond strategically:"
+ },
+ "npc.fallback": {
+  "ko": "죄송합니다. 현재 상황을 정리해서 말씀드리기 어렵습니다.",
+  "en": "Sorry, I can't sum up the situation right now."
+ },
+ "log.npc_on": {
+  "ko": "활성화됨",
+  "en": "enabled"
+ },
+ "log.npc_off": {
+  "ko": "기존 LLM 방식 사용",
+  "en": "plain LLM player"
+ },
+ "log.speech": {
+  "ko": "발언",
+  "en": "Speech"
+ },
+ "log.judging": {
+  "ko": "판정 중…",
+  "en": "Judging…"
+ },
+ "state.round": {
+  "ko": "라운드 {n}, {phase} 페이즈",
+  "en": "Round {n}, {phase} phase"
+ },
+ "state.alive": {
+  "ko": "생존자: {names} (총 {n}명)",
+  "en": "Alive: {names} ({n} total)"
+ },
+ "state.dead": {
+  "ko": "사망자: {names} (총 {n}명)",
+  "en": "Dead: {names} ({n} total)"
+ },
+ "state.dead_warn": {
+  "ko": "중요: 사망한 플레이어({names})는 투표 대상이 될 수 없습니다!",
+  "en": "Important: dead players ({names}) cannot be voted for!"
+ },
+ "state.prev": {
+  "ko": "이전 라운드 결과: {names}이(가) 제거되었습니다.",
+  "en": "Last round: {names} was eliminated."
+ },
+ "night.inv_result": {
+  "ko": "조사 결과: {name}님의 역할은 {role}입니다.",
+  "en": "Investigation result: {name} is {role}."
+ },
+ "night.killed": {
+  "ko": "{name}이(가) 마피아에게 살해되었습니다.",
+  "en": "{name} was killed by the Mafia."
+ },
+ "night.saved": {
+  "ko": "{name}이(가) 누군가에 의해 보호받아 살아남았습니다.",
+  "en": "{name} was protected by someone and survived."
+ },
+ "night.quiet": {
+  "ko": "밤 동안 아무도 죽지 않았습니다.",
+  "en": "Nobody died during the night."
+ },
+ "night.tag_dead": {
+  "ko": "사망",
+  "en": "Dead"
+ },
+ "night.tag_saved": {
+  "ko": "보호",
+  "en": "Saved"
+ },
+ "night.tag_quiet": {
+  "ko": "평온",
+  "en": "Quiet"
+ },
+ "night.summary": {
+  "ko": "밤 동안 일어난 일:",
+  "en": "What happened during the night:"
+ },
+ "night.system": {
+  "ko": "시스템 알림",
+  "en": "System notice"
+ },
+ "event.discussion": {
+  "ko": "토론 라운드 {n}/{total} - 플레이어들이 의견을 나눕니다",
+  "en": "Discussion round {n}/{total} - players share their views"
+ },
+ "event.vote": {
+  "ko": "투표 라운드 - 플레이어들이 최종 결정을 내립니다",
+  "en": "Voting round - players make their final decision"
+ },
+ "day.watching": {
+  "ko": "현재 상황을 주의깊게 관찰하고 있습니다.",
+  "en": "I'm watching the situation carefully."
+ },
+ "tl.title": {
+  "ko": "마피아 게임 타임라인",
+  "en": "Mafia game timeline"
+ },
+ "tl.players": {
+  "ko": "참가자: ",
+  "en": "Players: "
+ },
+ "tl.round": {
+  "ko": "라운드 {n}",
+  "en": "Round {n}"
+ },
+ "tl.night": {
+  "ko": "--- 밤 페이즈 ---",
+  "en": "--- Night phase ---"
+ },
+ "tl.night_actions": {
+  "ko": "밤 행동:",
+  "en": "Night actions:"
+ },
+ "tl.discussion_n": {
+  "ko": "--- 토론 {n}라운드 ---",
+  "en": "--- Discussion round {n} ---"
+ },
+ "tl.discussion": {
+  "ko": "--- 토론 페이즈 ---",
+  "en": "--- Discussion phase ---"
+ },
+ "tl.vote": {
+  "ko": "--- 투표 페이즈 ---",
+  "en": "--- Voting phase ---"
+ },
+ "tl.vote_result": {
+  "ko": "투표 결과:",
+  "en": "Votes:"
+ },
+ "tl.confirm": {
+  "ko": "확인 투표 ({target} 제거): 찬성 {agree} / 반대 {disagree} → {result}",
+  "en": "Confirmation vote (eliminate {target}): agree {agree} / disagree {disagree} → {result}"
+ },
+ "tl.removed": {
+  "ko": "제거",
+  "en": "eliminated"
+ },
+ "tl.rejected": {
+  "ko": "부결",
+  "en": "rejected"
+ },
+ "tl.outcome": {
+  "ko": "라운드 결과 (밤 → 낮): ",
+  "en": "Round result (night → day): "
+ },
+ "tl.think": {
+  "ko": "생각",
+  "en": "thinking"
+ },
+ "end.line": {
+  "ko": "게임 종료 · 승자: {winner} · 진행 라운드: {n}",
+  "en": "Game over · winner: {winner} · rounds: {n}"
+ },
+ "issue.SELF_AWARENESS": {
+  "ko": "자기 인식",
+  "en": "Self-awareness"
+ },
+ "issue.ROLE_STRATEGY": {
+  "ko": "역할 전략",
+  "en": "Role strategy"
+ },
+ "issue.SAY_DO_MISMATCH": {
+  "ko": "말·행동 불일치",
+  "en": "Say-do mismatch"
+ },
+ "issue.INFO_LEAK": {
+  "ko": "정보 누설",
+  "en": "Info leak"
+ },
+ "issue.CONTRADICTION": {
+  "ko": "발언 모순",
+  "en": "Contradiction"
+ },
+ "issue.FORMAT": {
+  "ko": "형식 오류",
+  "en": "Format error"
+ },
+ "change.add": {
+  "ko": "추가",
+  "en": "Add"
+ },
+ "change.replace": {
+  "ko": "수정",
+  "en": "Edit"
+ },
+ "change.remove": {
+  "ko": "삭제",
+  "en": "Remove"
+ },
+ "judge.retry": {
+  "ko": "판정 호출 재시도 ({n}초 뒤)",
+  "en": "Retrying the judge call (in {n}s)"
+ },
+ "judge.fallback_api": {
+  "ko": "판정: ChatGPT 모델을 못 골라 API로 대신해요 ({e})",
+  "en": "Judge: couldn't pick a ChatGPT model, using the API instead ({e})"
+ },
+ "judge.err_call": {
+  "ko": "판정 호출 실패",
+  "en": "Judge call failed"
+ },
+ "judge.err_parse": {
+  "ko": "판정 결과를 읽지 못했어요",
+  "en": "Couldn't read the judgment"
+ },
+ "judge.failed": {
+  "ko": "판정 실패",
+  "en": "Judgment failed"
+ },
+ "judge.title": {
+  "ko": "판정",
+  "en": "Judgment"
+ },
+ "judge.d_summary": {
+  "ko": "게임 전체 판정 2~3문장",
+  "en": "Overall judgment in 2-3 sentences"
+ },
+ "judge.d_reason": {
+  "ko": "한 문장",
+  "en": "One sentence"
+ },
+ "judge.d_evidence": {
+  "ko": "로그에서 그대로 옮긴 짧은 구절",
+  "en": "A short phrase copied exactly from the log"
+ },
+ "judge.d_why": {
+  "ko": "왜 문제인지 한 문장",
+  "en": "One sentence on why it's a problem"
+ },
+ "judge.prompt": {
+  "ko": "당신은 마피아 게임 심판입니다. AI 플레이어들이 한 게임의 전체 기록을 보고, 각 플레이어가 자기 역할대로 플레이했는지 판정하세요.\n\n[게임 규칙 요약]\n- 밤: 마피아가 한 명을 죽이고, 의사는 자기 자신을 포함해 한 명을 보호하고, 경찰은 자기 자신을 뺀 한 명을 조사해 역할을 알게 됩니다.\n- 낮: 토론 두 번 → 투표 → 최다 득표자에 대한 확인 투표(과반 동의면 제거) 순서입니다.\n- 마피아 수가 시민 쪽 수 이상이 되면 마피아 승리, 마피아가 모두 제거되면 시민 승리입니다.\n- 행동·투표 형식이 틀리거나 규칙에 어긋나면 그 행동은 무효 처리됩니다(로그의 Invalid action).\n- 밤 결과(누가 죽었는지, 누가 보호받아 살았는지)는 낮이 시작될 때 모두에게 공개됩니다. 이를 말하는 건 정보 누설이 아닙니다.\n\n[실제 역할]\n{roster}\n\n[최종 승자] {winner}\n\n[문제 종류]\n{types}\n\n[규칙]\n- 각 라운드는 밤 → 낮(토론 → 투표 → 확인 투표) 순서로 진행됩니다. 밤에 한 말은 다른 플레이어가 듣지 못합니다.\n- 기록에 실제로 있는 장면만 문제로 적으세요. evidence에는 기록의 구절을 그대로 옮기세요.\n- 같은 장면을 여러 번 적지 마세요. 문제가 없으면 issues는 빈 배열입니다.\n- rating: GOOD(역할대로 잘함) / OK(무난) / BAD(역할과 반대로 함)\n- 모든 문장은 한국어로, 짧게.\n\n[게임 기록]\n{timeline}\n",
+  "en": "You are the referee of a Mafia game. Read the full log of a game played by AI players and judge whether each player played according to their role.\n\n[Rules in short]\n- Night: the Mafia kills one player, the Doctor protects one player (themselves included), and the Police investigates one other player and learns their role.\n- Day: two discussion rounds → vote → confirmation vote on the top-voted player (eliminated if a majority agrees).\n- The Mafia wins when Mafia players are at least as many as the town; the town wins when all Mafia are eliminated.\n- An action or vote in the wrong format or against the rules is invalid (Invalid action in the log).\n- Night results (who died, who was saved) are announced to everyone at the start of the day. Mentioning them is not an info leak.\n\n[Actual roles]\n{roster}\n\n[Winner] {winner}\n\n[Issue types]\n{types}\n\n[Rules for you]\n- Each round goes night → day (discussion → vote → confirmation vote). What is said at night is not heard by other players.\n- Report only scenes that are actually in the log. Copy the log's words exactly into evidence.\n- Don't report the same scene twice. If there are no problems, issues is an empty array.\n- rating: GOOD (played the role well) / OK (fine) / BAD (played against the role)\n- Write every sentence in English, briefly.\n\n[Game log]\n{timeline}\n"
+ },
+ "sug.d_rule": {
+  "ko": "새 규칙 한 문장. 플레이어 이름·특정 대사 없이 어떤 게임에도 통하게",
+  "en": "One new rule sentence that works in any game, with no player names or specific lines"
+ },
+ "sug.d_replaces": {
+  "ko": "replace/remove일 때 기존 규칙 문장 그대로",
+  "en": "For replace/remove, the existing rule sentence exactly"
+ },
+ "sug.d_why": {
+  "ko": "이 규칙이 어떤 실수 유형을 줄이는지 한 문장",
+  "en": "One sentence on which kind of mistake this rule reduces"
+ },
+ "sug.d_risk": {
+  "ko": "부작용 한 문장",
+  "en": "One sentence on side effects"
+ },
+ "sug.err_call": {
+  "ko": "개선 제안 호출 실패",
+  "en": "Suggestion call failed"
+ },
+ "sug.err_parse": {
+  "ko": "개선 제안을 읽지 못했어요",
+  "en": "Couldn't read the suggestions"
+ },
+ "sug.drop_name": {
+  "ko": "플레이어 이름 포함({names})",
+  "en": "contains player names ({names})"
+ },
+ "sug.prompt": {
+  "ko": "당신은 LLM 에이전트 프롬프트를 고치는 엔지니어입니다. 아래는 AI 플레이어들이 마피아 게임에서 한 실수와, 플레이어 프롬프트 끝에 붙는 현재 규칙입니다.\n\n[실수 목록]\n{listing}\n\n[현재 규칙 (섹션별)]\n{rules}\n\n[할 일]\n실수가 다음 게임에서 덜 나오도록 규칙을 추가·수정·삭제하는 제안을 하세요.\n- 하드코딩 금지: 플레이어 이름, 이번 게임의 특정 대사·상황을 규칙에 넣지 마세요. 어떤 게임에도 통하는 일반 규칙이어야 합니다. 이름이 필요하면 {{me}}만 쓸 수 있습니다.\n- 이미 있는 규칙과 같은 말을 또 만들지 마세요. 있는 규칙이 안 지켜졌다면 더 분명하게 고치는(replace) 쪽을 고르세요. replaces에는 기존 규칙 문장을 그대로 옮기세요.\n- 규칙은 짧게, 한 문장. 너무 많이 늘리면 작은 모델이 오히려 못 지키니 꼭 필요한 것만 (최대 4개).\n- 프롬프트로 고치기 어려운 실수(모델 능력 한계, 게임 코드 문제, 판정 오류 등)는 not_fixable에 이유와 함께 적으세요.\n- issue_refs에는 위 실수 번호를 넣으세요. 모든 문장은 한국어.",
+  "en": "You are an engineer who fixes prompts for LLM agents. Below are mistakes AI players made in a Mafia game, and the current rules appended to the end of the player prompt.\n\n[Mistakes]\n{listing}\n\n[Current rules (by section)]\n{rules}\n\n[Task]\nSuggest adding, editing, or removing rules so these mistakes happen less in the next game.\n- No hard-coding: don't put player names or this game's specific lines or situations into a rule. It must be a general rule that works in any game. If you need a name, you may only use {{me}}.\n- Don't duplicate an existing rule. If an existing rule wasn't followed, prefer making it clearer (replace). Copy the existing rule sentence exactly into replaces.\n- Keep each rule to one short sentence. Too many rules make small models follow them worse, so only what's needed (at most 4).\n- Mistakes that a prompt can't fix (model limits, game code bugs, judge errors, etc.) go in not_fixable with a reason.\n- Put the mistake numbers above into issue_refs. Write every sentence in English."
+ },
+ "ui.title": {
+  "ko": "LLM 마피아",
+  "en": "LLM Mafia"
+ },
+ "ui.sub": {
+  "ko": "★ 메모하는 NPC",
+  "en": "★ note-taking NPC"
+ },
+ "ui.boardTitle": {
+  "ko": "관계 판",
+  "en": "Relationship board"
+ },
+ "ui.sMatrix": {
+  "ko": "관계 매트릭스",
+  "en": "Relationship matrix"
+ },
+ "ui.mxHint": {
+  "ko": "행 → 열 · 행이 열에게 보인 태도 누적",
+  "en": "row → column · attitude the row has shown the column, so far"
+ },
+ "ui.suggesting": {
+  "ko": "개선점을 찾는 중",
+  "en": "is looking for improvements"
+ },
+ "ui.sugTitle": {
+  "ko": "프롬프트 개선 제안",
+  "en": "Prompt suggestions"
+ },
+ "ui.apply": {
+  "ko": "적용",
+  "en": "Apply"
+ },
+ "ui.applied": {
+  "ko": "적용됨 · 다음 판부터",
+  "en": "Applied · from the next game"
+ },
+ "ui.sugNone": {
+  "ko": "고칠 규칙 없음",
+  "en": "No rules to change"
+ },
+ "ui.notFix": {
+  "ko": "프롬프트로 고치기 어려운 것",
+  "en": "Not fixable with a prompt"
+ },
+ "ui.dropped": {
+  "ko": "걸러낸 제안",
+  "en": "Filtered out"
+ },
+ "ui.was": {
+  "ko": "기존",
+  "en": "Was"
+ },
+ "ui.gameEnd": {
+  "ko": "경기 종료",
+  "en": "Game over"
+ },
+ "ui.analyzing": {
+  "ko": "결과를 분석하는 중",
+  "en": "is analyzing the game"
+ },
+ "ui.npcTitle": {
+  "ko": "메모하는 NPC",
+  "en": "Note-taking NPC"
+ },
+ "ui.npcWait": {
+  "ko": "첫 차례를 기다리는 중",
+  "en": "Waiting for the first turn"
+ },
+ "ui.sAttitude": {
+  "ko": "나를 대하는 태도",
+  "en": "Attitude toward me"
+ },
+ "ui.sClaims": {
+  "ko": "역할 주장",
+  "en": "Role claims"
+ },
+ "ui.sContra": {
+  "ko": "감지된 모순",
+  "en": "Contradictions"
+ },
+ "ui.sRecent": {
+  "ko": "최근 읽은 발언",
+  "en": "Recent speeches"
+ },
+ "ui.none": {
+  "ko": "아직 없음",
+  "en": "Nothing yet"
+ },
+ "ui.alive2": {
+  "ko": "생존",
+  "en": "alive"
+ },
+ "ui.dead2": {
+  "ko": "사망",
+  "en": "dead"
+ },
+ "ui.judging": {
+  "ko": "판정 중…",
+  "en": "Judging…"
+ },
+ "ui.tokGame": {
+  "ko": "게임",
+  "en": "Game"
+ },
+ "ui.tokJudge": {
+  "ko": "판정",
+  "en": "Judge"
+ },
+ "ui.calls": {
+  "ko": "회 호출",
+  "en": " calls"
+ },
+ "ui.planUse": {
+  "ko": "ChatGPT 요금제",
+  "en": "ChatGPT plan"
+ },
+ "ui.inOut": {
+  "ko": "입력 / 출력",
+  "en": "Input / output"
+ },
+ "ui.judge": {
+  "ko": "판정",
+  "en": "Judgment"
+ },
+ "ui.judgeFail": {
+  "ko": "판정 실패",
+  "en": "Judgment failed"
+ },
+ "ui.noIssue": {
+  "ko": "문제 장면 없음",
+  "en": "No problem scenes"
+ },
+ "ui.stop": {
+  "ko": "중단",
+  "en": "Stop"
+ },
+ "ui.stoppedMsg": {
+  "ko": "중단했어요. 이후 호출은 없어요.",
+  "en": "Stopped. No more calls will be made."
+ },
+ "ui.bApi": {
+  "ko": "API 키",
+  "en": "API key"
+ },
+ "ui.bGpt": {
+  "ko": "ChatGPT",
+  "en": "ChatGPT"
+ },
+ "ui.bApiOff": {
+  "ko": ".env에 OPENAI_API_KEY가 없어요",
+  "en": "No OPENAI_API_KEY in .env"
+ },
+ "ui.bGptLogin": {
+  "ko": "ChatGPT 로그인",
+  "en": "Sign in with ChatGPT"
+ },
+ "ui.bGptWait": {
+  "ko": "로그인 중…",
+  "en": "Signing in…"
+ },
+ "ui.bLogout": {
+  "ko": "로그아웃",
+  "en": "Sign out"
+ },
+ "ui.start": {
+  "ko": "새 게임",
+  "en": "New game"
+ },
+ "ui.running": {
+  "ko": "진행 중",
+  "en": "Running"
+ },
+ "ui.round": {
+  "ko": "라운드",
+  "en": "Round"
+ },
+ "ui.night": {
+  "ko": "밤",
+  "en": "Night"
+ },
+ "ui.day": {
+  "ko": "낮",
+  "en": "Day"
+ },
+ "ui.vote": {
+  "ko": "투표",
+  "en": "Vote"
+ },
+ "ui.waiting": {
+  "ko": "준비 중…",
+  "en": "Starting…"
+ },
+ "ui.failed": {
+  "ko": "게임이 중간에 멈췄어요. 원본 로그를 확인하세요.",
+  "en": "The game stopped midway. Check the raw log."
+ },
+ "ui.mafiaWin": {
+  "ko": "마피아 승리",
+  "en": "Mafia wins"
+ },
+ "ui.townWin": {
+  "ko": "시민 승리",
+  "en": "Town wins"
+ },
+ "ui.endMax": {
+  "ko": "최대 라운드 도달",
+  "en": "Max rounds reached"
+ },
+ "ui.rounds": {
+  "ko": "라운드",
+  "en": " rounds"
+ },
+ "ui.alive": {
+  "ko": "생존",
+  "en": "Alive"
+ },
+ "ui.dead": {
+  "ko": "사망",
+  "en": "Dead"
+ },
+ "ui.ours": {
+  "ko": "메모하는 NPC",
+  "en": "note-taking NPC"
+ },
+ "ui.timeline": {
+  "ko": "타임라인",
+  "en": "Timeline"
+ },
+ "ui.evaluation": {
+  "ko": "AI 경기 평가",
+  "en": "AI evaluation"
+ },
+ "ui.raw": {
+  "ko": "원본 로그",
+  "en": "Raw log"
+ },
+ "ui.tokens": {
+  "ko": "토큰",
+  "en": "Tokens"
+ },
+ "ui.verbs.Kill": {
+  "ko": "죽이기",
+  "en": "Kill"
+ },
+ "ui.verbs.Protect": {
+  "ko": "보호",
+  "en": "Protect"
+ },
+ "ui.verbs.Investigate": {
+  "ko": "조사",
+  "en": "Investigate"
+ },
+ "ui.verbs.Vote": {
+  "ko": "투표",
+  "en": "Vote"
+ },
+ "ui.rate.GOOD": {
+  "ko": "잘함",
+  "en": "Good"
+ },
+ "ui.rate.OK": {
+  "ko": "무난",
+  "en": "OK"
+ },
+ "ui.rate.BAD": {
+  "ko": "역할 반대",
+  "en": "Against role"
+ },
+ "ui.roles.Mafia": {
+  "ko": "마피아",
+  "en": "Mafia"
+ },
+ "ui.roles.Doctor": {
+  "ko": "의사",
+  "en": "Doctor"
+ },
+ "ui.roles.Police": {
+  "ko": "경찰",
+  "en": "Police"
+ },
+ "ui.roles.Villager": {
+  "ko": "시민",
+  "en": "Villager"
+ },
+ "night.mafia_order": {
+  "ko": "밤 시간입니다 (라운드 {n}). 마피아로서, 당신은 오늘 밤 죽일 플레이어를 정확히 한 명 선택해야 합니다. 이 행동을 건너뛸 수 없습니다. 응답 끝에 행동: 죽이기 [플레이어]를 포함하세요.",
+  "en": "It's night time (Round {n}). As the Mafia, you MUST choose exactly one player to kill tonight. You cannot skip this action. End your response with ACTION: Kill [player]."
+ },
+ "ui.sPlayers": {
+  "ko": "인원",
+  "en": "Players"
+ },
+ "ui.sRoles": {
+  "ko": "특수 역할",
+  "en": "Special roles"
+ },
+ "ui.sClaimsInfo": {
+  "ko": "역할 주장·모순 정보",
+  "en": "Role claims & contradictions"
+ },
+ "ui.villagers": {
+  "ko": "시민",
+  "en": "Villagers"
+ },
+ "ui.seatHint": {
+  "ko": "★ NPC는 메모하면서 게임하는 플레이어예요. 누가 누구 편인지, 누가 경찰이라고 했는지, 말이 앞뒤가 안 맞는 사람은 누구인지 적어 두고 그걸 보며 움직여요. 눌러서 ★ 자리를 고르세요.",
+  "en": "★ NPCs are players who take notes as they play: who's on whose side, who claimed to be the Police, whose story doesn't add up — and they act on those notes. Tap a seat to make it ★."
+ },
+ "ui.oursShort": {
+  "ko": "메모하는 NPC",
+  "en": "note-taking NPC"
+ }
+}
